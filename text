@@ -1,0 +1,124 @@
+
+
+function AdminDashboard() {
+  const [activeTab, setActiveTab] = useState("overview");
+
+  return (
+    <div className="dashboard-container">
+      
+      {/* HEADER */}
+      <header className="dashboard-header">
+        <div className="header-left">
+          <span className="header-icon">📚</span>
+          <h1 className="header-title">Edubridge Admin</h1>
+        </div>
+
+        <div className="header-right">
+          <span className="welcome-text">Welcome, Admin</span>
+          <button className="logout-btn">Logout</button>
+        </div>
+      </header>
+
+      {/* MAIN LAYOUT */}
+      <div className="dashboard-main">
+
+        {/* SIDEBAR */}
+        <aside className="sidebar">
+
+          <SidebarItem
+            label="Overview"
+            value="overview"
+            icon="📊"
+            activeTab={activeTab}
+            setActiveTab={setActiveTab}
+          />
+
+          <SidebarItem
+            label="User Management"
+            value="users"
+            icon="👥"
+            activeTab={activeTab}
+            setActiveTab={setActiveTab}
+          />
+
+          <SidebarItem
+            label="Course Management"
+            value="courses"
+            icon="📖"
+            activeTab={activeTab}
+            setActiveTab={setActiveTab}
+          />
+
+        </aside>
+
+        {/* RIGHT CONTENT */}
+        <main className="dashboard-content">
+          {activeTab === "overview" && <Overview />}
+          {activeTab === "users" && <Users />}
+          {activeTab === "courses" && <Courses />}
+        </main>
+
+      </div>
+    </div>
+  );
+}
+
+/* ---------------- SMALL COMPONENTS ---------------- */
+
+function SidebarItem({ label, value, icon, activeTab, setActiveTab }) {
+  return (
+    <div
+      className={`sidebar-item ${activeTab === value ? "active" : ""}`}
+      onClick={() => setActiveTab(value)}
+    >
+      <span className="sidebar-icon">{icon}</span>
+      <span>{label}</span>
+    </div>
+  );
+}
+
+function Overview() {
+  return (
+    <div className="overview-section">
+      <h2 className="section-title">Dashboard Overview</h2>
+
+      <div className="stats-container">
+        <StatCard icon="👨‍🏫" label="Total Teachers" value="2" />
+        <StatCard icon="👨‍🎓" label="Total Students" value="3" />
+        <StatCard icon="📚" label="Total Courses" value="3" />
+      </div>
+    </div>
+  );
+}
+
+function StatCard({ icon, label, value }) {
+  return (
+    <div className="stat-card">
+      <div className="stat-icon">{icon}</div>
+      <div className="stat-info">
+        <p className="stat-label">{label}</p>
+        <p className="stat-value">{value}</p>
+      </div>
+    </div>
+  );
+}
+
+function Users() {
+  return (
+    <div className="placeholder-section">
+      <h2 className="section-title">User Management</h2>
+      <p>User management interface will be added soon.</p>
+    </div>
+  );
+}
+
+function Courses() {
+  return (
+    <div className="placeholder-section">
+      <h2 className="section-title">Course Management</h2>
+      <p>Course management interface will be added soon.</p>
+    </div>
+  );
+}
+
+export default AdminDashboard;
